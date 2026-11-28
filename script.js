@@ -218,7 +218,7 @@ function initTypingEffect() {
   const text = document.getElementById('typed-text');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const roles = [
-    'Cybersecurity Analyst',
+    'Cyber Security Researcher',
     'Digital Forensics Researcher',
     'Threat Intelligence Specialist',
     'Founder of Mehfil Games'
