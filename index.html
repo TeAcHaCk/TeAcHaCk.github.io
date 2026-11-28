@@ -55,140 +55,118 @@
   <!-- Favicon (terminal prompt style) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300ff88'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/></svg>">
 
-  <!-- Stylesheets -->
+  <meta name="theme-color" content="#0a0d14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Background Canvas -->
-  <canvas id="bg-canvas"></canvas>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <a href="#main" class="skip-link">Skip to content</a>
 
   <!-- ============================================================
        NAVBAR
        ============================================================ -->
-  <nav class="navbar" id="navbar">
+  <nav class="navbar" id="navbar" aria-label="Primary">
     <div class="container">
       <a href="#hero" class="nav-logo">
-        <span class="logo-bracket">&lt;</span><span class="logo-name">AnkitBorkar</span><span class="logo-bracket">/&gt;</span><span class="logo-cursor"></span>
+        <span class="logo-bracket" aria-hidden="true">&lt;</span>
+        <span>AnkitBorkar</span>
+        <span class="logo-bracket" aria-hidden="true">/&gt;</span>
       </a>
+
+      <button class="nav-hamburger" id="nav-hamburger" type="button" aria-label="Navigation menu" aria-controls="nav-links" aria-expanded="false">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
 
       <div class="nav-links" id="nav-links">
         <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#publications">Publications</a>
         <a href="#projects">Projects</a>
+        <a href="#publications">Research</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
         <a href="#certifications">Awards</a>
         <a href="#contact" class="nav-cta">Contact</a>
       </div>
-
-      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
     </div>
   </nav>
 
-  <!-- ============================================================
-       HERO SECTION
-       ============================================================ -->
-  <section class="hero" id="hero">
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-badge">
-          <span class="badge-dot"></span>
-          Available for opportunities
-        </div>
+  <main id="main" tabindex="-1">
 
-        <h1 class="hero-name">
-          Ankit<br><span class="gradient-text">Borkar</span>
-        </h1>
+    <!-- ============================================================
+         HERO SECTION
+         ============================================================ -->
+    <section class="hero" id="hero">
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <p class="hero-badge"><span aria-hidden="true"></span> Available for opportunities</p>
+          <h1 class="hero-name">Ankit <span class="gradient-text">Borkar</span></h1>
+          <p class="hero-title">
+            <span class="sr-only">Cybersecurity Analyst, Digital Forensics Researcher, and Founder of Mehfil Games</span>
+            <span id="typed-text" aria-hidden="true">Cybersecurity Analyst</span><span class="typed-cursor" aria-hidden="true"></span>
+          </p>
+          <p class="hero-description">
+            I work in threat hunting and dark web intelligence and build open-source tools that bring AI to forensic investigations.
+            I also founded <a href="https://mehfilgames.com/" class="studio-link" target="_blank" rel="noopener noreferrer">Mehfil Games</a>.
+          </p>
 
-        <div class="hero-title">
-          <span id="typed-text"></span><span class="typed-cursor"></span>
-        </div>
-
-        <p class="hero-description">
-          Specializing in threat hunting, dark web intelligence, and AI‑augmented
-          forensic investigation. Building open‑source frameworks that bridge classical
-          tooling with agentic AI to automate digital forensics workflows.
-        </p>
-
-        <div class="hero-ctas">
-          <a href="#projects" class="btn-primary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-            View My Work
-          </a>
-          <a href="Resume.pdf" download class="btn-secondary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            Download Resume
-          </a>
-        </div>
-
-        <div class="hero-stats">
-          <div class="stat-item">
-            <div class="stat-number">3</div>
-            <div class="stat-label">Publications</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">40%</div>
-            <div class="stat-label">Efficiency Gain</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">1/2</div>
-            <div class="stat-label">Global Award</div>
+          <div class="hero-ctas">
+            <a href="#projects" class="btn-primary">Explore my work</a>
+            <a href="Resume.pdf" download class="btn-secondary">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M13 2v7h7M8 13h8m-8 4h6"></path></svg>
+              Download resume
+            </a>
           </div>
         </div>
+
+        <figure class="hero-portrait">
+          <div class="portrait-image">
+            <img src="Ankit Photo.jpg" alt="Portrait of Ankit Borkar" width="826" height="1062" class="hero-photo" fetchpriority="high">
+          </div>
+          <figcaption>
+            <strong>Cybersecurity at ZeroFox</strong>
+            <span>Bengaluru, India</span>
+          </figcaption>
+        </figure>
+
+        <ul class="hero-stats">
+          <li class="stat-item"><strong class="stat-number">4</strong><span class="stat-label">Publications</span></li>
+          <li class="stat-item"><strong class="stat-number">40%</strong><span class="stat-label">Gain in case-processing efficiency</span></li>
+          <li class="stat-item"><strong class="stat-number">1 of 2</strong><span class="stat-label">2025 Oxygen Forensics scholars worldwide</span></li>
+        </ul>
       </div>
+    </section>
 
-      <div class="hero-image-wrapper">
-        <div class="hero-photo-container">
-          <div class="hero-photo-glow"></div>
-          <img src="Ankit Photo.jpg" alt="Ankit Borkar — Cybersecurity Analyst" class="hero-photo">
-          <div class="hero-photo-ring"></div>
-          <div class="hero-photo-ring"></div>
-
-          <!-- Floating badges -->
-          <div class="hero-float-badge badge-top-right">
-            <span class="badge-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span> ZeroFox Analyst
+    <!-- ============================================================
+         ABOUT SECTION
+         ============================================================ -->
+    <section class="about section" id="about">
+      <div class="container">
+        <div class="about-text">
+          <div class="section-heading">
+            <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
           </div>
-          <div class="hero-float-badge badge-bottom-left">
-            <span class="badge-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--neon-amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 7 7 7 7"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5C17 4 17 7 17 7"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg></span> Oxygen Scholar '25
+
+          <div>
+            <p>
+              I'm a <strong>digital forensics researcher and security practitioner</strong> with hands-on expertise across
+              mobile, memory, network, and wearable forensics, threat intelligence, IAM security, and AI-augmented investigation.
+            </p>
+            <p>
+              I've designed and built <strong>open-source forensic frameworks</strong> that combine classical tooling with
+              agentic AI to automate evidence acquisition, anomaly scoring, and MITRE ATT&CK mapping — improving
+              case-processing efficiency by <strong>40%</strong>.
+            </p>
+            <p>
+              Selected globally (<strong>1 of 2</strong>) for the <strong>Oxygen Forensics Scholarship Award (2025)</strong>.
+              My career focus: applying AI and automation to digital forensics, threat intelligence, and incident response.
+            </p>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       ABOUT SECTION
-       ============================================================ -->
-  <section class="about section" id="about">
-    <div class="container">
-      <div class="about-text">
-        <div class="reveal">
-          <span class="section-label">Who I Am</span>
-          <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
-        </div>
-
-        <div class="reveal reveal-delay-1">
-          <p>
-            I'm a <strong>digital forensics researcher and security practitioner</strong> with hands-on expertise across 
-            mobile, memory, network, and wearable forensics, threat intelligence, IAM security, and AI-augmented investigation.
-          </p>
-          <p>
-            I've designed and built <strong>open-source forensic frameworks</strong> that combine classical tooling with 
-            agentic AI to automate evidence acquisition, anomaly scoring, and MITRE ATT&CK mapping — improving 
-            case-processing efficiency by <strong>40%</strong>.
-          </p>
-          <p>
-            Selected globally (<strong>1 of 2</strong>) for the <strong>Oxygen Forensics Scholarship Award (2025)</strong>. 
-            My career focus: applying AI and automation to digital forensics, threat intelligence, and incident response.
-          </p>
-        </div>
-
-        <div class="about-highlights reveal reveal-delay-2">
+        <div class="about-highlights">
           <div class="highlight-card">
             <div class="highlight-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
             <div class="highlight-title">Threat Hunting</div>
@@ -206,497 +184,437 @@
           </div>
           <div class="highlight-card">
             <div class="highlight-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--neon-amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></div>
-            <div class="highlight-title">3 Publications</div>
-            <div class="highlight-desc">eForensics Magazine</div>
+            <div class="highlight-title">4 Publications</div>
+            <div class="highlight-desc">Springer &amp; eForensics Magazine</div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="about-terminal reveal reveal-delay-2">
-        <div class="terminal-header">
-          <span class="terminal-dot red"></span>
-          <span class="terminal-dot yellow"></span>
-          <span class="terminal-dot green"></span>
-          <span class="terminal-title">ankit@forensics:~</span>
-        </div>
-        <div class="terminal-body">
-          <div class="terminal-line">
-            <span class="terminal-prompt">$</span>
-            <span class="terminal-command">whoami</span>
-          </div>
-          <div class="terminal-output">Ankit Borkar</div>
-
-          <div class="terminal-line">
-            <span class="terminal-prompt">$</span>
-            <span class="terminal-command">cat role.txt</span>
-          </div>
-          <div class="terminal-output">Cybersecurity Analyst @ ZeroFox</div>
-
-          <div class="terminal-line">
-            <span class="terminal-prompt">$</span>
-            <span class="terminal-command">cat focus.txt</span>
-          </div>
-          <div class="terminal-output">Threat Hunting | DFIR | AI Forensics</div>
-
-          <div class="terminal-line">
-            <span class="terminal-prompt">$</span>
-            <span class="terminal-command">cat location.txt</span>
-          </div>
-          <div class="terminal-output">Bangalore, India</div>
-
-          <div class="terminal-line">
-            <span class="terminal-prompt">$</span>
-            <span class="terminal-command">ls tools/</span>
-          </div>
-          <div class="terminal-output">Volatility3 Autopsy FTK Burp Wireshark Maltego Splunk</div>
-
-          <div class="terminal-line">
-            <span class="terminal-prompt">$</span>
-            <span class="terminal-command">echo $EDUCATION</span>
-          </div>
-          <div class="terminal-output">B.Tech CSE — PES University</div>
-
-          <div class="terminal-line">
-            <span class="terminal-prompt">$</span>
-            <span class="terminal-command">cat awards.txt</span>
-          </div>
-          <div class="terminal-output">★ Oxygen Forensics Scholarship (1 of 2 globally)</div>
-
-          <div class="terminal-line">
-            <span class="terminal-prompt">$</span>
-            <span class="terminal-command blink-cursor">_</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       SKILLS SECTION
-       ============================================================ -->
-  <section class="skills section" id="skills">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">Tech Stack</span>
-        <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
-        <p class="section-subtitle">A deep expertise spanning forensics, security engineering, AI-augmented workflows, and hands-on offensive/defensive tooling.</p>
-      </div>
-
-      <div class="skills-grid">
-        <!-- Forensics & Security -->
-        <div class="skill-card reveal reveal-delay-1">
-          <div class="skill-card-header">
-            <div class="skill-card-icon forensics"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
-            <div class="skill-card-title">Forensics & Security</div>
-          </div>
-          <div class="skill-tags">
-            <span class="skill-tag">Mobile Forensics</span>
-            <span class="skill-tag">Wearable Forensics</span>
-            <span class="skill-tag">Memory Forensics</span>
-            <span class="skill-tag">Network Forensics</span>
-            <span class="skill-tag">Threat Hunting</span>
-            <span class="skill-tag">CTI</span>
-            <span class="skill-tag">IOC Analysis</span>
-            <span class="skill-tag">MITRE ATT&CK</span>
-            <span class="skill-tag">IAM Security</span>
-            <span class="skill-tag">Incident Response</span>
-            <span class="skill-tag">Pen Testing</span>
-            <span class="skill-tag">OSINT</span>
-          </div>
+    <!-- ============================================================
+         PROJECTS SECTION
+         ============================================================ -->
+    <section class="projects section" id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+          <p class="section-subtitle">Selected work in game development and e-commerce.</p>
         </div>
 
-        <!-- Governance & Compliance -->
-        <div class="skill-card reveal reveal-delay-2">
-          <div class="skill-card-header">
-            <div class="skill-card-icon governance"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><path d="M9 14l2 2 4-4"></path></svg></div>
-            <div class="skill-card-title">Governance & Compliance</div>
-          </div>
-          <div class="skill-tags">
-            <span class="skill-tag">ISMS Frameworks</span>
-            <span class="skill-tag">Security Controls</span>
-            <span class="skill-tag">Risk Assessment</span>
-            <span class="skill-tag">Auditing</span>
-            <span class="skill-tag">Data Privacy</span>
-            <span class="skill-tag">Access Control</span>
-            <span class="skill-tag">Policy Documentation</span>
-          </div>
-        </div>
-
-        <!-- AI & Automation -->
-        <div class="skill-card reveal reveal-delay-3">
-          <div class="skill-card-header">
-            <div class="skill-card-icon ai"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"></path><rect x="2" y="8" width="20" height="12" rx="2"></rect><path d="M6 12h.01"></path><path d="M18 12h.01"></path><path d="M9 16c.6.6 1.4 1 2.5 1s1.9-.4 2.5-1"></path></svg></div>
-            <div class="skill-card-title">AI & Automation</div>
-          </div>
-          <div class="skill-tags">
-            <span class="skill-tag">Agentic AI</span>
-            <span class="skill-tag">LLM-Augmented Analysis</span>
-            <span class="skill-tag">NVIDIA Build API</span>
-            <span class="skill-tag">Volatility 3 + LLM</span>
-            <span class="skill-tag">Auto MITRE Mapping</span>
-            <span class="skill-tag">Data Analytics</span>
-            <span class="skill-tag">Forensic Report Gen</span>
-          </div>
-        </div>
-
-        <!-- Tools -->
-        <div class="skill-card reveal reveal-delay-4">
-          <div class="skill-card-header">
-            <div class="skill-card-icon tools"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div>
-            <div class="skill-card-title">Tools & Platforms</div>
-          </div>
-          <div class="skill-tags">
-            <span class="skill-tag">Kali Linux</span>
-            <span class="skill-tag">Volatility 3</span>
-            <span class="skill-tag">Autopsy</span>
-            <span class="skill-tag">FTK</span>
-            <span class="skill-tag">Burp Suite</span>
-            <span class="skill-tag">Wireshark</span>
-            <span class="skill-tag">Maltego</span>
-            <span class="skill-tag">Shodan</span>
-            <span class="skill-tag">VirusTotal</span>
-            <span class="skill-tag">Splunk</span>
-            <span class="skill-tag">Azure Sentinel</span>
-            <span class="skill-tag">MitmProxy</span>
-            <span class="skill-tag">KAPE</span>
-            <span class="skill-tag">Oxygen Forensics</span>
-            <span class="skill-tag">ADB</span>
-            <span class="skill-tag">TWRP</span>
-            <span class="skill-tag">Magisk</span>
-          </div>
-        </div>
-
-        <!-- Programming -->
-        <div class="skill-card reveal reveal-delay-5">
-          <div class="skill-card-header">
-            <div class="skill-card-icon programming"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></div>
-            <div class="skill-card-title">Programming</div>
-          </div>
-          <div class="skill-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">C/C++</span>
-            <span class="skill-tag">Java</span>
-            <span class="skill-tag">PowerShell</span>
-            <span class="skill-tag">Bash</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       EXPERIENCE TIMELINE
-       ============================================================ -->
-  <section class="experience section" id="experience">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">Career</span>
-        <h2 class="section-title">Professional <span class="gradient-text">Experience</span></h2>
-      </div>
-
-      <div class="timeline">
-        <!-- ZeroFox -->
-        <div class="timeline-item reveal reveal-delay-1">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <div class="timeline-header">
-              <div>
-                <div class="timeline-role">Cybersecurity Analyst</div>
-                <div class="timeline-company">ZeroFox</div>
-              </div>
-              <div class="timeline-date">Jul 2025 — Present</div>
-            </div>
-            <div class="timeline-location"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Bangalore, India</div>
-            <ul class="timeline-bullets">
-              <li>Hunt threat actors across deep and dark web sources — underground forums, Telegram channels, paste sites, and ransomware leak portals — to surface targeted attacks against enterprise customers.</li>
-              <li>Perform IOC enrichment, threat actor attribution, and adversary infrastructure mapping using Maltego, Shodan, urlscan.io, VirusTotal, WHOIS, and passive DNS.</li>
-              <li>Triage and escalate high-fidelity alerts spanning leaked credentials, phishing kits, domain impersonation, and executive threats; drive takedown and remediation workflows.</li>
-              <li>Coordinate with cross-functional CTI and Incident Response stakeholders to document security incidents, track remediation, and ensure timely closure of risk treatment actions.</li>
-              <li>Map adversary TTPs to MITRE ATT&CK to deliver proactive threat hunting and customer-specific risk profiling.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- ISFCR Research Assistant -->
-        <div class="timeline-item reveal reveal-delay-2">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <div class="timeline-header">
-              <div>
-                <div class="timeline-role">Research Assistant</div>
-                <div class="timeline-company">ISFCR, PES University</div>
-              </div>
-              <div class="timeline-date">May 2024 — Jul 2025</div>
-            </div>
-            <div class="timeline-location"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Bangalore, India</div>
-            <ul class="timeline-bullets">
-              <li>Led UPI Payment Security Analysis comparing UPI 1.0 vs. UPI 2.0 by intercepting live Google Pay and PhonePe traffic with MitmProxy, Burp Suite, and rooted Android devices; uncovered critical hard-binding flaws.</li>
-              <li>Conducted wearable forensics investigations on smartwatches and fitness bands, extracting 75% of forensic artifacts using open-source tooling and Wireshark.</li>
-              <li>Authored the Open-Source Mobile Forensics Manual and hosted security awareness and training sessions to mentor interns and graduate students.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- ISFCR Research Intern -->
-        <div class="timeline-item reveal reveal-delay-3">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <div class="timeline-header">
-              <div>
-                <div class="timeline-role">Research Intern</div>
-                <div class="timeline-company">ISFCR, PES University</div>
-              </div>
-              <div class="timeline-date">Jan 2024 — May 2024</div>
-            </div>
-            <div class="timeline-location"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Bangalore, India</div>
-            <ul class="timeline-bullets">
-              <li>Performed advanced mobile forensics on Poco, Vivo, and Oppo devices, including bootloader unlocking, rooting, and OS modifications via ADB, TWRP, and Magisk.</li>
-              <li>Engineered open-source forensic workflows that improved case-processing efficiency by 40% across rooted-device evidence acquisition pipelines.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       PUBLICATIONS SECTION
-       ============================================================ -->
-  <section class="publications section" id="publications">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">Research</span>
-        <h2 class="section-title">Published <span class="gradient-text">Research</span></h2>
-        <p class="section-subtitle">Peer-reviewed publications in eForensics Magazine bridging classical forensics with AI-powered intelligence.</p>
-      </div>
-
-      <div class="pub-grid">
-        <!-- Publication 1 -->
-        <a href="https://eforensicsmag.com/product/ai-augmented-forensic-analysis/" target="_blank" rel="noopener noreferrer" class="pub-card reveal reveal-delay-1">
-          <div class="pub-venue">eForensics Magazine · Vol. 13 No. 03 (2025)</div>
-          <h3 class="pub-title">MemoryLens: Reimagining Volatile Memory Analysis with Agentic AI</h3>
-          <p class="pub-abstract">
-            Open-source framework bridging Volatility 3 with LLM reasoning to convert volatile memory analysis 
-            into an AI-assisted, conversational workflow producing court-defensible audit trails. 
-            Co-authored with Dr. Sapna VM and Prof. Prasad B Honnavalli.
-          </p>
-          <div class="pub-tags">
-            <span class="pub-tag">Volatility 3</span>
-            <span class="pub-tag">LLM</span>
-            <span class="pub-tag">Agentic AI</span>
-            <span class="pub-tag">Memory Forensics</span>
-          </div>
-          <span class="pub-read-link">Read Publication →</span>
-        </a>
-
-        <!-- Publication 2 -->
-        <a href="https://eforensicsmag.com/product/ai-augmented-forensic-analysis/" target="_blank" rel="noopener noreferrer" class="pub-card reveal reveal-delay-2">
-          <div class="pub-venue">eForensics Magazine · Vol. 13 No. 03 (2025)</div>
-          <h3 class="pub-title">PCAP AI: Bridging Classical Network Forensics with LLM-Powered Intelligence</h3>
-          <p class="pub-abstract">
-            Five-stage pipeline: tiered parsing (pyshark/dpkt/tshark), bidirectional flow aggregation, 40+ features, 
-            six anomaly dimensions with automatic MITRE ATT&CK mapping, and court-ready PDF reports. NVIDIA Build 
-            LLM layer enables natural-language tshark queries. Validated on a 42.9 MB exercise: 15 DNS tunneling 
-            candidates, 1 periodic beacon, 16 MITRE ATT&CK findings across 422 flows.
-          </p>
-          <div class="pub-tags">
-            <span class="pub-tag">Network Forensics</span>
-            <span class="pub-tag">NVIDIA Build</span>
-            <span class="pub-tag">MITRE ATT&CK</span>
-            <span class="pub-tag">PCAP</span>
-          </div>
-          <span class="pub-read-link">Read Publication →</span>
-        </a>
-
-        <!-- Publication 3 -->
-        <a href="https://eforensicsmag.com/product/ai-augmented-forensic-analysis/" target="_blank" rel="noopener noreferrer" class="pub-card reveal reveal-delay-3">
-          <div class="pub-venue">eForensics Magazine · Vol. 12 No. 05 (2024)</div>
-          <h3 class="pub-title">Data Recovery in Mobile Forensics</h3>
-          <p class="pub-abstract">
-            Reproducible open-source workflows for physical acquisition and analysis on rooted Android devices. 
-            A comprehensive guide to evidence recovery methodologies using freely available forensic tools.
-          </p>
-          <div class="pub-tags">
-            <span class="pub-tag">Mobile Forensics</span>
-            <span class="pub-tag">Android</span>
-            <span class="pub-tag">Data Recovery</span>
-            <span class="pub-tag">Open Source</span>
-          </div>
-          <span class="pub-read-link">Read Publication →</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       PROJECTS SECTION
-       ============================================================ -->
-  <section class="projects section" id="projects">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">Side Projects</span>
-        <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
-        <p class="section-subtitle">Recent web development projects built as side hustles — full-stack applications designed, developed, and deployed from scratch.</p>
-      </div>
-
-      <div class="projects-grid">
-        <!-- Copy Trading Website -->
-        <div class="project-card reveal reveal-delay-1">
-          <div class="project-preview">
-            <img src="CopyTrading_5.png" alt="Copy Trading Platform — Hunt the Trends, Copy the Pros" class="project-thumbnail">
-          </div>
-          <div class="project-card-body">
+        <div class="projects-grid">
+          <a href="https://mehfilgames.com/" target="_blank" rel="noopener noreferrer" class="project-card" aria-labelledby="mehfil-title mehfil-role mehfil-visit">
             <div class="project-card-header">
-              <span class="project-folder-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></span>
+              <span class="project-icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01M6.2 7h11.6a3.5 3.5 0 0 1 3.4 2.7l1.1 5a2.5 2.5 0 0 1-4.3 2.2L16 15H8l-2 1.9a2.5 2.5 0 0 1-4.3-2.2l1.1-5A3.5 3.5 0 0 1 6.2 7Z"></path></svg></span>
+              <span class="project-category" id="mehfil-role">Founder</span>
             </div>
-            <h3 class="project-name">Copy Trading Platform</h3>
-            <p class="project-desc">Institutional-grade copy-trading bot — automate execution, mitigate risk, and capitalize on market inefficiencies. Features dashboard, marketplace, algo editor, and AI models.</p>
-            <div class="project-meta">
-              <div class="project-lang"><span class="lang-dot javascript"></span> JavaScript</div>
-              <span class="project-status">In Development</span>
+            <h3 class="project-name" id="mehfil-title">Mehfil Games</h3>
+            <p class="project-desc">An independent game studio building games for friends to play together. Its first title is Mehfil Poker, a social Texas Hold&rsquo;em game for Android.</p>
+            <div class="project-footer">
+              <span class="project-action" id="mehfil-visit">Visit studio</span>
+              <span class="project-domain">mehfilgames.com</span>
             </div>
-          </div>
-        </div>
+          </a>
 
-        <!-- ArtfulStitches.store -->
-        <a href="https://artfulstitches.store/" target="_blank" rel="noopener noreferrer" class="project-card reveal reveal-delay-2">
-          <div class="project-card-body">
+          <a href="https://artfulstitches.store/" target="_blank" rel="noopener noreferrer" class="project-card project-store" aria-labelledby="artful-title artful-visit">
             <div class="project-card-header">
-              <span class="project-folder-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg></span>
-              <div class="project-links">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              <span class="project-icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><path d="M3 6h18M16 10a4 4 0 0 1-8 0"></path></svg></span>
+              <span class="project-category">E-commerce</span>
+            </div>
+            <h3 class="project-name" id="artful-title">Artful Stitches</h3>
+            <p class="project-desc">A storefront for a handmade crochet business, with a product catalog, cart, custom orders, and workshop bookings. Built with Vite and Firebase.</p>
+            <div class="project-footer">
+              <span class="project-action" id="artful-visit">Visit store</span>
+              <span class="project-domain">artfulstitches.store</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PUBLICATIONS SECTION
+         ============================================================ -->
+    <section class="publications section" id="publications">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Published <span class="gradient-text">Research</span></h2>
+          <p class="section-subtitle">A Springer book chapter and articles in eForensics Magazine covering wearable forensics and AI-assisted investigations.</p>
+        </div>
+
+        <div class="pub-grid">
+          <a href="https://link.springer.com/chapter/10.1007/978-3-031-98036-7_28" target="_blank" rel="noopener noreferrer" class="pub-card">
+            <div class="pub-venue">Springer · Book chapter (2026) · Online 31 July 2025</div>
+            <h3 class="pub-title">Forensic Analysis of Wearable Technology: Insights from Smartwatch Data</h3>
+            <p class="pub-abstract">
+              Co-authored a chapter in Artificial Intelligence Driven Forensics, pp. 489–519.
+              Evaluates open-source methods for acquiring and analyzing evidence from BoAt Xplorer RTL,
+              Amazfit Band 5, and Noise Colorfit Pulse smartwatches.
+            </p>
+            <div class="pub-tags">
+              <span class="pub-tag">Wearable Forensics</span>
+              <span class="pub-tag">Smartwatch Data</span>
+              <span class="pub-tag">Open Source</span>
+            </div>
+            <span class="pub-read-link">Read chapter</span>
+          </a>
+
+          <!-- Publication 1 -->
+          <a href="https://eforensicsmag.com/product/ai-augmented-forensic-analysis/" target="_blank" rel="noopener noreferrer" class="pub-card">
+            <div class="pub-venue">eForensics Magazine · Vol. 13 No. 03 (2025)</div>
+            <h3 class="pub-title">MemoryLens: Reimagining Volatile Memory Analysis with Agentic AI</h3>
+            <p class="pub-abstract">
+              Open-source framework bridging Volatility 3 with LLM reasoning to convert volatile memory analysis
+              into an AI-assisted, conversational workflow producing court-defensible audit trails.
+              Co-authored with Dr. Sapna VM and Prof. Prasad B Honnavalli.
+            </p>
+            <div class="pub-tags">
+              <span class="pub-tag">Volatility 3</span>
+              <span class="pub-tag">LLM</span>
+              <span class="pub-tag">Agentic AI</span>
+              <span class="pub-tag">Memory Forensics</span>
+            </div>
+            <span class="pub-read-link">Read publication</span>
+          </a>
+
+          <!-- Publication 2 -->
+          <a href="https://eforensicsmag.com/product/ai-augmented-forensic-analysis/" target="_blank" rel="noopener noreferrer" class="pub-card">
+            <div class="pub-venue">eForensics Magazine · Vol. 13 No. 03 (2025)</div>
+            <h3 class="pub-title">PCAP AI: Bridging Classical Network Forensics with LLM-Powered Intelligence</h3>
+            <p class="pub-abstract">
+              Five-stage pipeline: tiered parsing (pyshark/dpkt/tshark), bidirectional flow aggregation, 40+ features,
+              six anomaly dimensions with automatic MITRE ATT&CK mapping, and court-ready PDF reports. NVIDIA Build
+              LLM layer enables natural-language tshark queries. Validated on a 42.9 MB exercise: 15 DNS tunneling
+              candidates, 1 periodic beacon, 16 MITRE ATT&CK findings across 422 flows.
+            </p>
+            <div class="pub-tags">
+              <span class="pub-tag">Network Forensics</span>
+              <span class="pub-tag">NVIDIA Build</span>
+              <span class="pub-tag">MITRE ATT&CK</span>
+              <span class="pub-tag">PCAP</span>
+            </div>
+            <span class="pub-read-link">Read publication</span>
+          </a>
+
+          <!-- Publication 3 -->
+          <a href="https://eforensicsmag.com/product/ai-augmented-forensic-analysis/" target="_blank" rel="noopener noreferrer" class="pub-card">
+            <div class="pub-venue">eForensics Magazine · Vol. 12 No. 05 (2024)</div>
+            <h3 class="pub-title">Data Recovery in Mobile Forensics</h3>
+            <p class="pub-abstract">
+              Reproducible open-source workflows for physical acquisition and analysis on rooted Android devices.
+              A comprehensive guide to evidence recovery methodologies using freely available forensic tools.
+            </p>
+            <div class="pub-tags">
+              <span class="pub-tag">Mobile Forensics</span>
+              <span class="pub-tag">Android</span>
+              <span class="pub-tag">Data Recovery</span>
+              <span class="pub-tag">Open Source</span>
+            </div>
+            <span class="pub-read-link">Read publication</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EXPERIENCE TIMELINE
+         ============================================================ -->
+    <section class="experience section" id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Professional <span class="gradient-text">Experience</span></h2>
+        </div>
+
+        <div class="timeline">
+          <!-- ZeroFox -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-role">Cybersecurity Analyst</h3>
+                  <div class="timeline-company">ZeroFox</div>
+                </div>
+                <div class="timeline-date">Jul 2025 — Present</div>
               </div>
+              <div class="timeline-location"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Bangalore, India</div>
+              <ul class="timeline-bullets">
+                <li>Hunt threat actors across deep and dark web sources — underground forums, Telegram channels, paste sites, and ransomware leak portals — to surface targeted attacks against enterprise customers.</li>
+                <li>Perform IOC enrichment, threat actor attribution, and adversary infrastructure mapping using Maltego, Shodan, urlscan.io, VirusTotal, WHOIS, and passive DNS.</li>
+                <li>Triage and escalate high-fidelity alerts spanning leaked credentials, phishing kits, domain impersonation, and executive threats; drive takedown and remediation workflows.</li>
+                <li>Coordinate with cross-functional CTI and Incident Response stakeholders to document security incidents, track remediation, and ensure timely closure of risk treatment actions.</li>
+                <li>Map adversary TTPs to MITRE ATT&CK to deliver proactive threat hunting and customer-specific risk profiling.</li>
+              </ul>
             </div>
-            <h3 class="project-name">Artful Stitches — E-Commerce Store</h3>
-            <p class="project-desc">Designed and developed a full e-commerce website for a handcrafted crochet business. Features product catalog, shopping cart, custom order forms, and workshop booking — built with Vite and Firebase backend.</p>
-            <div class="project-meta">
-              <div class="project-lang"><span class="lang-dot javascript"></span> JavaScript + Vite</div>
-              <span class="project-status live">Live</span>
+          </div>
+
+          <!-- ISFCR Research Assistant -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-role">Research Assistant</h3>
+                  <div class="timeline-company">ISFCR, PES University</div>
+                </div>
+                <div class="timeline-date">May 2024 — Jul 2025</div>
+              </div>
+              <div class="timeline-location"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Bangalore, India</div>
+              <ul class="timeline-bullets">
+                <li>Led UPI Payment Security Analysis comparing UPI 1.0 vs. UPI 2.0 by intercepting live Google Pay and PhonePe traffic with MitmProxy, Burp Suite, and rooted Android devices; uncovered critical hard-binding flaws.</li>
+                <li>Conducted wearable forensics investigations on smartwatches and fitness bands, extracting 75% of forensic artifacts using open-source tooling and Wireshark.</li>
+                <li>Authored the Open-Source Mobile Forensics Manual and hosted security awareness and training sessions to mentor interns and graduate students.</li>
+              </ul>
             </div>
           </div>
-        </a>
-      </div>
-    </div>
-  </section>
 
-  <!-- ============================================================
-       CERTIFICATIONS & AWARDS
-       ============================================================ -->
-  <section class="certifications section" id="certifications">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">Recognition</span>
-        <h2 class="section-title">Certifications & <span class="gradient-text">Awards</span></h2>
-      </div>
-
-      <div class="certs-grid">
-        <!-- Featured: Oxygen Award -->
-        <div class="cert-card featured reveal reveal-delay-1">
-          <div class="cert-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--neon-amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 7 7 7 7"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5C17 4 17 7 17 7"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg></div>
-          <div class="cert-info">
-            <div class="cert-title">Oxygen Forensics Scholarship Award</div>
-            <div class="cert-issuer">1 of 2 students selected globally for excellence in Digital Forensics and Incident Response</div>
-            <div class="cert-year">2025</div>
-          </div>
-        </div>
-
-        <!-- Tata Cybersecurity -->
-        <div class="cert-card reveal reveal-delay-2">
-          <div class="cert-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 1.1 2.7 3 6 3s6-1.9 6-3v-5"></path></svg></div>
-          <div class="cert-info">
-            <div class="cert-title">Tata Cybersecurity Security Analyst Job Simulation</div>
-            <div class="cert-issuer">Forage</div>
-            <div class="cert-year">2024</div>
-          </div>
-        </div>
-
-        <!-- Mobile and Cloud Forensics -->
-        <div class="cert-card reveal reveal-delay-3">
-          <div class="cert-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--neon-purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></div>
-          <div class="cert-info">
-            <div class="cert-title">Mobile and Cloud Forensics</div>
-            <div class="cert-issuer">3rd Eye Techno Solutions Pvt Ltd</div>
-            <div class="cert-year">—</div>
-          </div>
-        </div>
-
-        <!-- Linux Foundation -->
-        <div class="cert-card reveal reveal-delay-4">
-          <div class="cert-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M7 15h0M2 12h20"></path><path d="m9 22 3-7 3 7"></path></svg></div>
-          <div class="cert-info">
-            <div class="cert-title">LFD103: A Beginner's Guide to Linux Kernel Development</div>
-            <div class="cert-issuer">The Linux Foundation</div>
-            <div class="cert-year">—</div>
+          <!-- ISFCR Research Intern -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-role">Research Intern</h3>
+                  <div class="timeline-company">ISFCR, PES University</div>
+                </div>
+                <div class="timeline-date">Jan 2024 — May 2024</div>
+              </div>
+              <div class="timeline-location"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Bangalore, India</div>
+              <ul class="timeline-bullets">
+                <li>Performed advanced mobile forensics on Poco, Vivo, and Oppo devices, including bootloader unlocking, rooting, and OS modifications via ADB, TWRP, and Magisk.</li>
+                <li>Engineered open-source forensic workflows that improved case-processing efficiency by 40% across rooted-device evidence acquisition pipelines.</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============================================================
-       EDUCATION SECTION
-       ============================================================ -->
-  <section class="education section" id="education">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">Education</span>
-        <h2 class="section-title">Academic <span class="gradient-text">Background</span></h2>
-      </div>
-
-      <div class="edu-grid">
-        <div class="edu-card reveal reveal-delay-1">
-          <div class="edu-degree">B.Tech in Computer Science and Engineering</div>
-          <div class="edu-school">PES University</div>
-          <div class="edu-date">January 2022 — May 2024</div>
+    <!-- ============================================================
+         SKILLS SECTION
+         ============================================================ -->
+    <section class="skills section" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
+          <p class="section-subtitle">A deep expertise spanning forensics, security engineering, AI-augmented workflows, and hands-on offensive/defensive tooling.</p>
         </div>
 
-        <div class="edu-card reveal reveal-delay-2">
-          <div class="edu-degree">Diploma in Computer Science and Engineering</div>
-          <div class="edu-school">K.H. Kubbur Institute of Engineering</div>
-          <div class="edu-date">August 2018 — December 2021</div>
+        <div class="skills-grid">
+          <!-- Forensics & Security -->
+          <div class="skill-card">
+            <div class="skill-card-header">
+              <div class="skill-card-icon forensics"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+              <h3 class="skill-card-title">Forensics & Security</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Mobile Forensics</span>
+              <span class="skill-tag">Wearable Forensics</span>
+              <span class="skill-tag">Memory Forensics</span>
+              <span class="skill-tag">Network Forensics</span>
+              <span class="skill-tag">Threat Hunting</span>
+              <span class="skill-tag">CTI</span>
+              <span class="skill-tag">IOC Analysis</span>
+              <span class="skill-tag">MITRE ATT&CK</span>
+              <span class="skill-tag">IAM Security</span>
+              <span class="skill-tag">Incident Response</span>
+              <span class="skill-tag">Pen Testing</span>
+              <span class="skill-tag">OSINT</span>
+            </div>
+          </div>
+
+          <!-- Governance & Compliance -->
+          <div class="skill-card">
+            <div class="skill-card-header">
+              <div class="skill-card-icon governance"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><path d="M9 14l2 2 4-4"></path></svg></div>
+              <h3 class="skill-card-title">Governance & Compliance</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">ISMS Frameworks</span>
+              <span class="skill-tag">Security Controls</span>
+              <span class="skill-tag">Risk Assessment</span>
+              <span class="skill-tag">Auditing</span>
+              <span class="skill-tag">Data Privacy</span>
+              <span class="skill-tag">Access Control</span>
+              <span class="skill-tag">Policy Documentation</span>
+            </div>
+          </div>
+
+          <!-- AI & Automation -->
+          <div class="skill-card">
+            <div class="skill-card-header">
+              <div class="skill-card-icon ai"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"></path><rect x="2" y="8" width="20" height="12" rx="2"></rect><path d="M6 12h.01"></path><path d="M18 12h.01"></path><path d="M9 16c.6.6 1.4 1 2.5 1s1.9-.4 2.5-1"></path></svg></div>
+              <h3 class="skill-card-title">AI & Automation</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Agentic AI</span>
+              <span class="skill-tag">LLM-Augmented Analysis</span>
+              <span class="skill-tag">NVIDIA Build API</span>
+              <span class="skill-tag">Volatility 3 + LLM</span>
+              <span class="skill-tag">Auto MITRE Mapping</span>
+              <span class="skill-tag">Data Analytics</span>
+              <span class="skill-tag">Forensic Report Gen</span>
+            </div>
+          </div>
+
+          <!-- Tools -->
+          <div class="skill-card">
+            <div class="skill-card-header">
+              <div class="skill-card-icon tools"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div>
+              <h3 class="skill-card-title">Tools & Platforms</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Kali Linux</span>
+              <span class="skill-tag">Volatility 3</span>
+              <span class="skill-tag">Autopsy</span>
+              <span class="skill-tag">FTK</span>
+              <span class="skill-tag">Burp Suite</span>
+              <span class="skill-tag">Wireshark</span>
+              <span class="skill-tag">Maltego</span>
+              <span class="skill-tag">Shodan</span>
+              <span class="skill-tag">VirusTotal</span>
+              <span class="skill-tag">Splunk</span>
+              <span class="skill-tag">Azure Sentinel</span>
+              <span class="skill-tag">MitmProxy</span>
+              <span class="skill-tag">KAPE</span>
+              <span class="skill-tag">Oxygen Forensics</span>
+              <span class="skill-tag">ADB</span>
+              <span class="skill-tag">TWRP</span>
+              <span class="skill-tag">Magisk</span>
+            </div>
+          </div>
+
+          <!-- Programming -->
+          <div class="skill-card">
+            <div class="skill-card-header">
+              <div class="skill-card-icon programming"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></div>
+              <h3 class="skill-card-title">Programming</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">C/C++</span>
+              <span class="skill-tag">Java</span>
+              <span class="skill-tag">PowerShell</span>
+              <span class="skill-tag">Bash</span>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============================================================
-       CONTACT SECTION
-       ============================================================ -->
-  <section class="contact section" id="contact">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">Get In Touch</span>
-        <h2 class="section-title">Let's <span class="gradient-text">Connect</span></h2>
-        <p class="section-subtitle">Open to cybersecurity roles, research collaborations, and speaking opportunities. Let's discuss how we can work together.</p>
+    <!-- ============================================================
+         CERTIFICATIONS & AWARDS
+         ============================================================ -->
+    <section class="certifications section" id="certifications">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Certifications &amp; <span class="gradient-text">Awards</span></h2>
+        </div>
+
+        <div class="certs-grid">
+          <!-- Featured: Oxygen Award -->
+          <div class="cert-card featured">
+            <div class="cert-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--neon-amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 7 7 7 7"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5C17 4 17 7 17 7"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg></div>
+            <div class="cert-info">
+              <h3 class="cert-title">Oxygen Forensics Scholarship Award</h3>
+              <div class="cert-issuer">1 of 2 students selected globally for excellence in Digital Forensics and Incident Response</div>
+              <div class="cert-year">2025</div>
+            </div>
+          </div>
+
+          <!-- Tata Cybersecurity -->
+          <div class="cert-card">
+            <div class="cert-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 1.1 2.7 3 6 3s6-1.9 6-3v-5"></path></svg></div>
+            <div class="cert-info">
+              <h3 class="cert-title">Tata Cybersecurity Security Analyst Job Simulation</h3>
+              <div class="cert-issuer">Forage</div>
+              <div class="cert-year">2024</div>
+            </div>
+          </div>
+
+          <!-- Mobile and Cloud Forensics -->
+          <div class="cert-card">
+            <div class="cert-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--neon-purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></div>
+            <div class="cert-info">
+              <h3 class="cert-title">Mobile and Cloud Forensics</h3>
+              <div class="cert-issuer">3rd Eye Techno Solutions Pvt Ltd</div>
+            </div>
+          </div>
+
+          <!-- Linux Foundation -->
+          <div class="cert-card">
+            <div class="cert-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M7 15h0M2 12h20"></path><path d="m9 22 3-7 3 7"></path></svg></div>
+            <div class="cert-info">
+              <h3 class="cert-title">LFD103: A Beginner's Guide to Linux Kernel Development</h3>
+              <div class="cert-issuer">The Linux Foundation</div>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="contact-grid reveal reveal-delay-1">
-        <a href="mailto:borkarankitank@gmail.com" class="contact-card">
-          <div class="contact-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div>
-          <div class="contact-label">Email</div>
-          <div class="contact-value">borkarankitank@gmail.com</div>
-        </a>
+    <!-- ============================================================
+         EDUCATION SECTION
+         ============================================================ -->
+    <section class="education section" id="education">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Academic <span class="gradient-text">Background</span></h2>
+        </div>
 
-        <a href="tel:+919380388072" class="contact-card">
-          <div class="contact-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
-          <div class="contact-label">Phone</div>
-          <div class="contact-value">+91-93803-88072</div>
-        </a>
+        <div class="edu-grid">
+          <div class="edu-card">
+            <h3 class="edu-degree">B.Tech in Computer Science and Engineering</h3>
+            <div class="edu-school">PES University</div>
+            <div class="edu-date">January 2022 — May 2024</div>
+          </div>
 
-        <a href="https://www.linkedin.com/in/ankit-borkar-056552191/" target="_blank" rel="noopener noreferrer" class="contact-card">
-          <div class="contact-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="var(--neon-green)"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
-          <div class="contact-label">LinkedIn</div>
-          <div class="contact-value">ankit-borkar</div>
-        </a>
-
-        <a href="https://github.com/TeAcHaCk" target="_blank" rel="noopener noreferrer" class="contact-card">
-          <div class="contact-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="var(--neon-green)"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></div>
-          <div class="contact-label">GitHub</div>
-          <div class="contact-value">TeAcHaCk</div>
-        </a>
+          <div class="edu-card">
+            <h3 class="edu-degree">Diploma in Computer Science and Engineering</h3>
+            <div class="edu-school">K.H. Kubbur Institute of Engineering</div>
+            <div class="edu-date">August 2018 — December 2021</div>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- ============================================================
+         CONTACT SECTION
+         ============================================================ -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Let's <span class="gradient-text">Connect</span></h2>
+          <p class="section-subtitle">Open to cybersecurity roles, research collaborations, and speaking opportunities.</p>
+        </div>
+
+        <div class="contact-grid">
+          <a href="mailto:borkarankitank@gmail.com" class="contact-card">
+            <div class="contact-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">borkarankitank@gmail.com</div>
+          </a>
+
+          <a href="tel:+919380388072" class="contact-card">
+            <div class="contact-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">+91-93803-88072</div>
+          </a>
+
+          <a href="https://www.linkedin.com/in/ankit-borkar-056552191/" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <div class="contact-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="var(--neon-green)"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-value">ankit-borkar</div>
+          </a>
+
+          <a href="https://github.com/TeAcHaCk" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <div class="contact-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="var(--neon-green)"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></div>
+            <div class="contact-label">GitHub</div>
+            <div class="contact-value">TeAcHaCk</div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- ============================================================
        FOOTER
@@ -710,7 +628,7 @@
           <a href="mailto:borkarankitank@gmail.com">Email</a>
         </div>
         <p class="footer-text">
-          Designed & built by Ankit Borkar with <span class="heart">♥</span> · © 2025
+          © Ankit Borkar
         </p>
       </div>
     </div>
